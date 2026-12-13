@@ -1,0 +1,8 @@
+---
+import { BrandContactsPage } from "@/features/brand/pages/BrandContactsPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Contact" description={"Book a Sigma HMIS demo. Walk through care, billing, claims, and Occupational Health Services workflows with the team at hello@sigmaconnect.org."} path="/contacts">
+  <BrandContactsPage client:load />
+</BrandLayout>

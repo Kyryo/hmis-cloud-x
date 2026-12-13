@@ -1,0 +1,11 @@
+---
+import { BrandPaymentsPage } from "@/features/brand/pages/BrandPaymentsPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "Sigma matches insurer remittances and patient payments back to the claims and visits they belong to.";
+---
+
+<BrandLayout title="Payments" description={description} path="/products/payments">
+  <BrandPaymentsPage client:load />
+</BrandLayout>

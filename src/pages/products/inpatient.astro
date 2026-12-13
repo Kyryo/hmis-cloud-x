@@ -1,0 +1,9 @@
+---
+import { SOLUTION_INPATIENT } from "@/features/brand/content/solution-pillars";
+import { BrandInpatientPage } from "@/features/brand/pages/BrandInpatientPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Inpatient" description={SOLUTION_INPATIENT.description} path="/products/inpatient">
+  <BrandInpatientPage client:load />
+</BrandLayout>

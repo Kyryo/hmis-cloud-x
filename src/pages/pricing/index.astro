@@ -1,0 +1,8 @@
+---
+import { BrandPricingPage } from "@/features/brand/pages/BrandPricingPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Pricing" description={"Sigma HMIS pricing is facility-sized and module-based. Talk to sales for clinics, networks, and Occupational Health Services rollouts."} path="/pricing">
+  <BrandPricingPage client:load />
+</BrandLayout>

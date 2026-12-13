@@ -1,0 +1,8 @@
+---
+import { BrandIntegrationsPage } from "@/features/brand/pages/BrandIntegrationsPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Integrations" description={"Connect Sigma HMIS to SAP, Baobix, insurers, lab analyzers, and the other systems your facility runs."} path="/integrations">
+  <BrandIntegrationsPage client:load />
+</BrandLayout>

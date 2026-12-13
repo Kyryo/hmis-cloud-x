@@ -1,0 +1,11 @@
+---
+import { BrandQuraPage } from "@/features/brand/pages/BrandQuraPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "Qura is the assistant inside Sigma. It sorts the waiting work for OPD, lab, and radiology teams, and explains why each item is where it is.";
+---
+
+<BrandLayout title="Qura assistant" description={description} path="/products/qura">
+  <BrandQuraPage client:load />
+</BrandLayout>

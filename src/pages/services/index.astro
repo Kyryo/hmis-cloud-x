@@ -1,0 +1,8 @@
+---
+import { BrandServicesPage } from "@/features/brand/pages/BrandServicesPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Services" description={"Guided onboarding and support for Sigma HMIS, from workflow discovery through go-live for clinics, hospitals, and Occupational Health Services teams."} path="/services">
+  <BrandServicesPage client:load />
+</BrandLayout>

@@ -1,0 +1,8 @@
+---
+import { BrandSolutionsIndexPage } from "@/features/brand/pages/BrandSolutionsIndexPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Solutions" description={"Explore Sigma HMIS solutions for outpatient, inpatient, dental, theatre, therapy, laboratory, radiology, operations, and Occupational Health Services."} path="/solutions">
+  <BrandSolutionsIndexPage client:load />
+</BrandLayout>

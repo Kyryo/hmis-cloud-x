@@ -1,0 +1,40 @@
+---
+import { siteConfig } from "@/constants/site";
+import { BrandBlogListingPage } from "@/features/brand/blog/pages/BrandBlogListingPage";
+import { loadBlogListing } from "@/features/brand/blog/services/load-blog-listing";
+import { getPublicBlogSettings } from "@/features/brand/blog/services/public-blog.server";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+// Rendered on demand so new posts show up without a rebuild.
+export const prerender = false;
+
+const [settings, listing] = await Promise.all([
+  getPublicBlogSettings(),
+  loadBlogListing(Astro.url.searchParams),
+]);
+
+const title = settings.title ? `${settings.title} | Sigma Health` : "Blog | Sigma Health";
+const description =
+  settings.description || "Product notes, guides, and clinic stories from Sigma Health.";
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, s-maxage=60, stale-while-revalidate=600",
+);
+---
+
+<BrandLayout
+  title={title}
+  titleAbsolute
+  description={description}
+  path="/blog"
+  ogImage={settings.open_graph_image_url ?? undefined}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    href={`${siteConfig.url}/blog/feed.xml`}
+  />
+  <BrandBlogListingPage {...listing} client:load />
+</BrandLayout>

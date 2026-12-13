@@ -1,0 +1,99 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter/wght-italic.css";
+import "../styles/global.css";
+
+import { absoluteUrl, siteConfig } from "@/constants/site";
+import { BrandFooter } from "@/features/brand/components/BrandFooter";
+import { Navigation } from "@/features/brand/components/Navigation";
+import {
+  buildOrganizationSchema,
+  buildSoftwareApplicationSchema,
+  buildWebSiteSchema,
+} from "@/features/brand/seo/build-brand-schema";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  /** Use the title as written instead of appending the site name. */
+  titleAbsolute?: boolean;
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  /** Extra JSON-LD documents for this page. */
+  jsonLd?: readonly object[];
+}
+
+const {
+  title,
+  description,
+  path,
+  titleAbsolute = false,
+  noindex = false,
+  ogType = "website",
+  ogImage,
+  jsonLd = [],
+} = Astro.props;
+
+const pageTitle = titleAbsolute ? title : `${title} | ${siteConfig.shortName}`;
+const canonical = absoluteUrl(path);
+const schemas = [
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildSoftwareApplicationSchema(),
+  ...jsonLd,
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    <slot name="head" />
+
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <div data-brand-page class="landing-body min-h-dvh bg-white">
+      <a href="#main-content" class="landing-skip-link">Skip to main content</a>
+      <Navigation pathname={Astro.url.pathname} client:load />
+      <div id="main-content">
+        <slot />
+      </div>
+      <BrandFooter />
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --font-bricolage: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-landing-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

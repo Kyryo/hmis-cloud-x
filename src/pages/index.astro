@@ -1,0 +1,16 @@
+---
+import { siteConfig } from "@/constants/site";
+import { BrandHomePage } from "@/features/brand/pages/BrandHomePage";
+import { buildFaqPageSchema } from "@/features/brand/seo/build-brand-schema";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout
+  title="Sigma HMIS | Hospital management for clinics and hospitals"
+  titleAbsolute
+  description={siteConfig.description}
+  path="/"
+  jsonLd={[buildFaqPageSchema()]}
+>
+  <BrandHomePage client:load />
+</BrandLayout>

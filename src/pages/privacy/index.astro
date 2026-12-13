@@ -1,0 +1,8 @@
+---
+import { BrandPrivacyPage } from "@/features/brand/pages/BrandPrivacyPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Privacy Policy" description={"Learn how Sigma Health collects, uses, protects, and handles your clinical and organizational data in accordance with strict global healthcare security standards."} path="/privacy">
+  <BrandPrivacyPage client:load />
+</BrandLayout>

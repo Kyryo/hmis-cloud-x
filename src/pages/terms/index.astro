@@ -1,0 +1,8 @@
+---
+import { BrandTermsPage } from "@/features/brand/pages/BrandTermsPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Terms of Service" description={"Read the terms and conditions governing the use of Sigma Health HMIS software, user accounts, service availability, subscription billing, and customer data ownership."} path="/terms">
+  <BrandTermsPage client:load />
+</BrandLayout>

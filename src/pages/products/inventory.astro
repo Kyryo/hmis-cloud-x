@@ -1,0 +1,11 @@
+---
+import { BrandInventoryPage } from "@/features/brand/pages/BrandInventoryPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "Track stock from purchase through transfers, counts, batches, and dispensing, so empty shelves and mystery gaps are harder to hide.";
+---
+
+<BrandLayout title="Inventory" description={description} path="/products/inventory">
+  <BrandInventoryPage client:load />
+</BrandLayout>

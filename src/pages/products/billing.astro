@@ -1,0 +1,11 @@
+---
+import { BrandBillingPage } from "@/features/brand/pages/BrandBillingPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "Sigma creates a financial record as care is delivered, so invoices are not rebuilt from memory at the end of the day.";
+---
+
+<BrandLayout title="Billing" description={description} path="/products/billing">
+  <BrandBillingPage client:load />
+</BrandLayout>

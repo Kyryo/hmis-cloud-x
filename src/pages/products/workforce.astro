@@ -1,0 +1,11 @@
+---
+import { BrandWorkforcePage } from "@/features/brand/pages/BrandWorkforcePage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "A duty board, shift roster, and attendance for clinical teams, alongside the work they are covering.";
+---
+
+<BrandLayout title="Clinical workforce" description={description} path="/products/workforce">
+  <BrandWorkforcePage client:load />
+</BrandLayout>

@@ -1,0 +1,9 @@
+---
+import { SOLUTION_LABORATORY } from "@/features/brand/content/solution-pillars";
+import { BrandLaboratoryPage } from "@/features/brand/pages/BrandLaboratoryPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Laboratory" description={SOLUTION_LABORATORY.description} path="/products/laboratory">
+  <BrandLaboratoryPage client:load />
+</BrandLayout>

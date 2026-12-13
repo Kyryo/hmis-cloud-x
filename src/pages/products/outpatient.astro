@@ -1,0 +1,9 @@
+---
+import { SOLUTION_OUTPATIENT } from "@/features/brand/content/solution-pillars";
+import { BrandOutpatientPage } from "@/features/brand/pages/BrandOutpatientPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Outpatient" description={SOLUTION_OUTPATIENT.description} path="/products/outpatient">
+  <BrandOutpatientPage client:load />
+</BrandLayout>

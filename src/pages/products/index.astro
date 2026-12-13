@@ -1,0 +1,8 @@
+---
+import { BrandProductsPage } from "@/features/brand/pages/BrandProductsPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Products" description="Every Sigma HMIS product: front desk, clinical care, diagnostics, pharmacy, inventory, billing, claims, payments, workforce, telemedicine, and Occupational Health Services." path="/products">
+  <BrandProductsPage client:load />
+</BrandLayout>

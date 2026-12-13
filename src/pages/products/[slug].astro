@@ -1,0 +1,15 @@
+---
+import { PRODUCTS } from "@/features/brand/content/products";
+import { BrandProductPage } from "@/features/brand/pages/BrandProductPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+---
+
+<BrandLayout title={product.name} description={product.description} path={`/products/${product.slug}`}>
+  <BrandProductPage slug={product.slug} client:load />
+</BrandLayout>

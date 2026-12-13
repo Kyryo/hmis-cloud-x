@@ -1,0 +1,9 @@
+---
+import { SOLUTION_OCCUPATIONAL_HEALTH } from "@/features/brand/content/solution-pillars";
+import { BrandOccupationalHealthPage } from "@/features/brand/pages/BrandOccupationalHealthPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Occupational Health" description={SOLUTION_OCCUPATIONAL_HEALTH.description} path="/products/occupational-health">
+  <BrandOccupationalHealthPage client:load />
+</BrandLayout>

@@ -1,0 +1,11 @@
+---
+import { BrandPharmacyPage } from "@/features/brand/pages/BrandPharmacyPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "Dispensing, walk-in sales, and controlled drugs, connected to the visit and to the stock on the shelf.";
+---
+
+<BrandLayout title="Pharmacy" description={description} path="/products/pharmacy">
+  <BrandPharmacyPage client:load />
+</BrandLayout>

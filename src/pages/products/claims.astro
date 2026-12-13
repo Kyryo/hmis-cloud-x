@@ -1,0 +1,11 @@
+---
+import { BrandClaimsPage } from "@/features/brand/pages/BrandClaimsPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "Sigma keeps each claim visible from preparation through payment, so follow-up is a list of work, not a search.";
+---
+
+<BrandLayout title="Claims" description={description} path="/products/claims">
+  <BrandClaimsPage client:load />
+</BrandLayout>

@@ -1,0 +1,19 @@
+---
+import { ROUTES } from "@/constants/routes";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Page not found" description="This page does not exist." path="/404" noindex>
+  <section class="flex min-h-[70dvh] flex-col items-center justify-center px-6 pt-32 text-center">
+    <p class="landing-body text-sm font-semibold uppercase tracking-[0.1em] text-[color:var(--landing-teal)]">404</p>
+    <h1 class="landing-display mt-4 text-4xl tracking-[-0.03em] text-[color:var(--landing-ink)]">
+      We could not find that page
+    </h1>
+    <a
+      href={ROUTES.home}
+      class="landing-focus landing-btn-primary mt-8 inline-flex min-h-12 items-center rounded-md px-6 text-[15px] font-semibold"
+    >
+      Back to home
+    </a>
+  </section>
+</BrandLayout>

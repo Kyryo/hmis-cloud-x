@@ -1,0 +1,9 @@
+---
+import { SOLUTION_THEATRE } from "@/features/brand/content/solution-pillars";
+import { BrandTheatrePage } from "@/features/brand/pages/BrandTheatrePage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Theatre" description={SOLUTION_THEATRE.description} path="/products/theatre">
+  <BrandTheatrePage client:load />
+</BrandLayout>

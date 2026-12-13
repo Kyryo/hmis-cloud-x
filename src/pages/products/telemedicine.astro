@@ -1,0 +1,11 @@
+---
+import { BrandTelemedicinePage } from "@/features/brand/pages/BrandTelemedicinePage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+const description =
+  "Video consultations linked to the patient record, so a remote visit is documented like any other.";
+---
+
+<BrandLayout title="Telemedicine" description={description} path="/products/telemedicine">
+  <BrandTelemedicinePage client:load />
+</BrandLayout>

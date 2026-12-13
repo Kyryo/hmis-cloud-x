@@ -1,0 +1,9 @@
+---
+import { SOLUTION_RADIOLOGY } from "@/features/brand/content/solution-pillars";
+import { BrandRadiologyPage } from "@/features/brand/pages/BrandRadiologyPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Radiology" description={SOLUTION_RADIOLOGY.description} path="/products/radiology">
+  <BrandRadiologyPage client:load />
+</BrandLayout>

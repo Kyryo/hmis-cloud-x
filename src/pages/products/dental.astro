@@ -1,0 +1,9 @@
+---
+import { SOLUTION_DENTAL } from "@/features/brand/content/solution-pillars";
+import { BrandDentalPage } from "@/features/brand/pages/BrandDentalPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Dental" description={SOLUTION_DENTAL.description} path="/products/dental">
+  <BrandDentalPage client:load />
+</BrandLayout>

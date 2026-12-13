@@ -1,0 +1,9 @@
+---
+import { SOLUTION_THERAPY } from "@/features/brand/content/solution-pillars";
+import { BrandTherapyPage } from "@/features/brand/pages/BrandTherapyPage";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+---
+
+<BrandLayout title="Therapy" description={SOLUTION_THERAPY.description} path="/products/therapy">
+  <BrandTherapyPage client:load />
+</BrandLayout>

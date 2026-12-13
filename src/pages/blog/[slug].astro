@@ -1,0 +1,55 @@
+---
+import { ROUTES } from "@/constants/routes";
+import { siteConfig } from "@/constants/site";
+import { BrandBlogArticlePage } from "@/features/brand/blog/pages/BrandBlogArticlePage";
+import {
+  getPublicBlogPost,
+  getPublicBlogSettings,
+} from "@/features/brand/blog/services/public-blog.server";
+import BrandLayout from "@/layouts/BrandLayout.astro";
+
+// Rendered on demand so edits and new posts show up without a rebuild.
+export const prerender = false;
+
+const { slug } = Astro.params;
+if (!slug) {
+  return new Response(null, { status: 404 });
+}
+
+const [post, settings] = await Promise.all([
+  getPublicBlogPost(slug),
+  getPublicBlogSettings(),
+]);
+
+if (!post) {
+  return new Response(null, { status: 404 });
+}
+if (post.redirect_to && post.redirect_to !== slug) {
+  return Astro.redirect(ROUTES.blogPost(post.redirect_to), 301);
+}
+
+const title = post.seo_title || post.title;
+const description =
+  post.seo_description || post.excerpt || settings.description || post.title;
+const canonical = post.canonical_url || `${siteConfig.url}${ROUTES.blogPost(post.slug)}`;
+const image =
+  post.social_image_url || post.main_image_url || settings.open_graph_image_url || undefined;
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, s-maxage=60, stale-while-revalidate=600",
+);
+---
+
+<BrandLayout
+  title={`${title} | Sigma Health`}
+  titleAbsolute
+  description={description}
+  path={ROUTES.blogPost(post.slug)}
+  noindex={post.noindex}
+  ogType="article"
+  ogImage={image}
+>
+  <link slot="head" rel="canonical" href={canonical} />
+  <BrandBlogArticlePage post={post} client:load />
+</BrandLayout>
