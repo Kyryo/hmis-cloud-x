@@ -1,0 +1,50 @@
+# Sigma Health HMIS
+
+> Sigma HMIS is a cloud hospital management system for clinics, hospitals, and Occupational Health Services. It connects registration, clinical care, pharmacy, inventory, billing, insurance claims, payments, and workplace fitness programmes in one system.
+
+This file helps AI systems discover key public pages. It is a proposed convention and may not affect ranking or citation.
+
+## Primary
+
+- [Home](https://hmis.sigmaconnect.org/): Product overview for clinics and hospitals
+- [Solutions](https://hmis.sigmaconnect.org/solutions): Clinical care, diagnostics, operations, and Occupational Health Services
+- [Features](https://hmis.sigmaconnect.org/features): What teams can see and do in Sigma HMIS
+- [Pricing](https://hmis.sigmaconnect.org/pricing): Talk to sales about facility-sized plans
+- [Contact](https://hmis.sigmaconnect.org/contacts): Book a demo or consultation
+- [About](https://hmis.sigmaconnect.org/about): Why Sigma builds for care and collections
+- [Company](https://hmis.sigmaconnect.org/company): Company story and beliefs
+
+## Clinical care
+
+- [Outpatient](https://hmis.sigmaconnect.org/solutions/outpatient)
+- [Inpatient](https://hmis.sigmaconnect.org/solutions/inpatient)
+- [Dental](https://hmis.sigmaconnect.org/solutions/dental)
+- [Theatre](https://hmis.sigmaconnect.org/solutions/theatre)
+- [Therapy](https://hmis.sigmaconnect.org/solutions/therapy)
+
+## Diagnostics
+
+- [Laboratory](https://hmis.sigmaconnect.org/solutions/laboratory)
+- [Radiology](https://hmis.sigmaconnect.org/solutions/radiology)
+
+## Operations
+
+- [Operations](https://hmis.sigmaconnect.org/solutions/operations)
+- [Billing](https://hmis.sigmaconnect.org/solutions/billing)
+- [Claims](https://hmis.sigmaconnect.org/solutions/claims)
+- [Payments](https://hmis.sigmaconnect.org/solutions/payments)
+
+## Occupational Health Services
+
+- [Occupational Health Services](https://hmis.sigmaconnect.org/solutions/occupational-health)
+
+## Trust and policies
+
+- [Privacy](https://hmis.sigmaconnect.org/privacy)
+- [Terms of Service](https://hmis.sigmaconnect.org/terms)
+- [Blog](https://hmis.sigmaconnect.org/blog)
+
+## Contact
+
+- Sales and demos: hello@sigmaconnect.org
+- App sign-in: https://app.sigmahmis.com
